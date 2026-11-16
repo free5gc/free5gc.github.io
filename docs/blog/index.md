@@ -3,6 +3,7 @@
 # Blogs
 
 ## Official
+- [2026/11/16: Subscriber Data Management in free5GC](./20261116/20261116.md)
 - [2026/11/03: Understanding 5G Network Slicing: Deploying eMBB, URLLC, and Massive IoT with free5GC](./20261103/20261103.md)
 - [2026/10/29: Who Actually Broke It? Graph-Based Root Cause Analysis for free5GC](./20261029/20261029.md)
 - [2026/10/22: Getting Started with free5GC SBI Security: How Certificates, TLS, and OAuth2 Work Together](./20261022/20261022.md)
