@@ -152,3 +152,41 @@
         align-items: center;
     }
 }
+
+/* Forum agenda table */
+.md-typeset .agenda-table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.md-typeset .agenda-table td {
+    border: 1px solid var(--md-default-fg-color--lighter);
+    padding: 0.6em 0.9em;
+    vertical-align: middle;
+}
+
+.md-typeset .agenda-table td[style] {
+    color: #000;
+}
+
+.md-typeset .agenda-table td.agenda-time {
+    width: 9em;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.md-typeset .agenda-table td.agenda-day {
+    background-color: #D0CECE;
+    color: #000;
+    text-align: center;
+    font-size: 1.1em;
+}
+
+.md-typeset .agenda-table td ul {
+    margin: 0.3em 0 0.3em 0.6em;
+}
+
+.md-typeset .agenda-table td ul li {
+    margin-bottom: 0.2em;
+}
