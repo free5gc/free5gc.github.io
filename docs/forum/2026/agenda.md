@@ -1,4 +1,4 @@
-# Agenda
+# Program
 
 Download the program in [PDF format](../agenda.pdf).
 
