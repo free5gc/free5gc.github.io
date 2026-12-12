@@ -1,6 +1,6 @@
 # Program
 
-Download the program in [PDF format](../agenda.pdf).
+Download the program in [PDF format](../agenda_final.pdf).
 
 <table class="agenda-table">
   <tr>
@@ -42,7 +42,7 @@ Download the program in [PDF format](../agenda.pdf).
   </tr>
   <tr>
     <td class="agenda-time">13:30 - 14:15</td>
-    <td style="background-color: #FFF2CC;"><strong>Session 1: AI and Intent-Driven RAN</strong></td>
+    <td style="background-color: #FFF2CC;"><strong>Session 1: AI and Intent-Driven RAN</strong><br>Session Chair: Prof. Chien Chen</td>
   </tr>
   <tr>
     <td class="agenda-time">13:30 - 13:45</td>
@@ -62,7 +62,7 @@ Download the program in [PDF format](../agenda.pdf).
   </tr>
   <tr>
     <td class="agenda-time">14:25 - 15:10</td>
-    <td style="background-color: #FFF2CC;"><strong>Session 2: Network Intelligence and Applications</strong></td>
+    <td style="background-color: #FFF2CC;"><strong>Session 2: Network Intelligence and Applications</strong><br>Session Chair: Prof. Chi-Yu Li</td>
   </tr>
   <tr>
     <td class="agenda-time">14:25 - 14:40</td>
@@ -107,7 +107,7 @@ Download the program in [PDF format](../agenda.pdf).
   </tr>
   <tr>
     <td class="agenda-time">09:00 - 10:00</td>
-    <td style="background-color: #FFF2CC;"><strong>Session 3: 5G Core Performance and Acceleration</strong></td>
+    <td style="background-color: #FFF2CC;"><strong>Session 3: 5G Core Performance and Acceleration</strong><br>Session Chair: Prof. Fuchun Joseph Lin</td>
   </tr>
   <tr>
     <td class="agenda-time">09:00 - 09:15</td>
@@ -119,7 +119,7 @@ Download the program in [PDF format](../agenda.pdf).
   </tr>
   <tr>
     <td class="agenda-time">09:30 - 09:45</td>
-    <td><strong>Understanding and Mitigating Control-Plane Bottlenecks in free5GC</strong><br>Chia-Hui Chen, Chien Chen<br><em>National Yang Ming Chiao Tung University</em></td>
+    <td><strong>Understanding and Mitigating Control-Plane Bottlenecks in free5GC</strong><br>Chia-Hui Chen, Chien Chen, Jyh-Cheng Chen<br><em>National Yang Ming Chiao Tung University</em></td>
   </tr>
   <tr>
     <td class="agenda-time">09:45 - 10:00</td>
@@ -131,7 +131,7 @@ Download the program in [PDF format](../agenda.pdf).
   </tr>
   <tr>
     <td class="agenda-time">10:10 - 10:55</td>
-    <td style="background-color: #FFF2CC;"><strong>Session 4: Non-3GPP Access, UAV Security, and NTN Emulation</strong></td>
+    <td style="background-color: #FFF2CC;"><strong>Session 4: Non-3GPP Access, UAV Security, and NTN Emulation</strong><br>Session Chair: Prof. Fuchun Joseph Lin</td>
   </tr>
   <tr>
     <td class="agenda-time">10:10 - 10:25</td>
@@ -162,7 +162,7 @@ Download the program in [PDF format](../agenda.pdf).
   </tr>
   <tr>
     <td class="agenda-time">13:30 - 14:30</td>
-    <td style="background-color: #FFF2CC;"><strong>Session 5: LEO Satellite Networks</strong></td>
+    <td style="background-color: #FFF2CC;"><strong>Session 5: LEO Satellite Networks</strong><br>Session Chair: Prof. Chee Wei Tan</td>
   </tr>
   <tr>
     <td class="agenda-time">13:30 - 13:45</td>
@@ -186,7 +186,7 @@ Download the program in [PDF format](../agenda.pdf).
   </tr>
   <tr>
     <td class="agenda-time">14:40 - 15:10</td>
-    <td style="background-color: #FFF2CC;"><strong>Session 6: Short Papers</strong></td>
+    <td style="background-color: #FFF2CC;"><strong>Session 6: Short Papers</strong><br>Session Chair: Prof. Chee Wei Tan</td>
   </tr>
   <tr>
     <td class="agenda-time">14:40 - 14:46</td>
