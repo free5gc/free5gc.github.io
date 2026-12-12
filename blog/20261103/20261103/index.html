@@ -1,0 +1,1446 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+      <link rel="icon" href="../../../assets/icon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.4.3">
+    
+    
+      
+        <title>Understanding 5G Network Slicing: A Three-UPF Configuration Lab with free5GC - free5GC</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.79e020e9.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.a5377069.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&"object"==typeof palette.color)for(var key of Object.keys(palette.color))document.body.setAttribute("data-md-color-"+key,palette.color[key])</script>
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#understanding-5g-network-slicing-a-three-upf-configuration-lab-with-free5gc" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="free5GC" class="md-header__button md-logo" aria-label="free5GC" data-md-component="logo">
+      
+  <img src="../../../assets/icon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            free5GC
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Understanding 5G Network Slicing: A Three-UPF Configuration Lab with free5GC
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7 0-.24-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91 1.61 0 2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08Z"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/free5gc/free5gc" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    free5GC
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../forum/2026/" class="md-tabs__link">
+        
+  
+    
+  
+  free5GC Forum 2026
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../guide/" class="md-tabs__link">
+        
+  
+    
+  
+  User Guide
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../doc/" class="md-tabs__link">
+        
+  
+    
+  
+  Documents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://training.linuxfoundation.org/training/introduction-to-free5gc-lfs114/" class="md-tabs__link">
+        
+  
+    
+  
+  LFX Course
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://github.com/free5gc/free5GLab" class="md-tabs__link">
+        
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+    
+  
+  Blogs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../support/" class="md-tabs__link">
+        
+  
+    
+  
+  Supports
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://forum.free5gc.org" class="md-tabs__link">
+        
+  
+    
+  
+  Discussion Forum
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../publication/" class="md-tabs__link">
+          
+  
+    
+  
+  More
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="free5GC" class="md-nav__button md-logo" aria-label="free5GC" data-md-component="logo">
+      
+  <img src="../../../assets/icon.png" alt="logo">
+
+    </a>
+    free5GC
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/free5gc/free5gc" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    free5GC
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../forum/2026/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    free5GC Forum 2026
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    User Guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../doc/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Documents
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://training.linuxfoundation.org/training/introduction-to-free5gc-lfs114/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    LFX Course
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/free5gc/free5GLab" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tutorials
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Blogs
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../support/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Supports
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://forum.free5gc.org" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Discussion Forum
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    More
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            More
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../publication/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Relavent Publications
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../videos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Videos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    Introduction
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-why-do-we-need-different-slice-types" class="md-nav__link">
+    1. Why Do We Need Different Slice Types?
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Why Do We Need Different Slice Types?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#enhanced-mobile-broadband-embb" class="md-nav__link">
+    Enhanced Mobile Broadband (eMBB)
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ultra-reliable-low-latency-communications-urllc" class="md-nav__link">
+    Ultra-Reliable Low-Latency Communications (URLLC)
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#massive-machine-type-communications-mmtc-miot" class="md-nav__link">
+    Massive Machine-Type Communications (mMTC / MIoT)
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-how-the-5g-core-identifies-a-slice" class="md-nav__link">
+    2. How the 5G Core Identifies a Slice
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-from-slice-selection-to-packet-forwarding" class="md-nav__link">
+    3. From Slice Selection to Packet Forwarding
+  </a>
+  
+    <nav class="md-nav" aria-label="3. From Slice Selection to Packet Forwarding">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#amf-and-nssf-which-slices-can-the-ue-use" class="md-nav__link">
+    AMF and NSSF: Which slices can the UE use?
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#amf-and-smf-who-manages-the-pdu-session" class="md-nav__link">
+    AMF and SMF: Who manages the PDU session?
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#smf-and-upf-how-is-the-user-plane-controlled" class="md-nav__link">
+    SMF and UPF: How is the user plane controlled?
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-building-the-free5gc-lab" class="md-nav__link">
+    4. Building the free5GC Lab
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Building the free5GC Lab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#starting-from-the-ci-test-examples" class="md-nav__link">
+    Starting from the CI-test examples
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuring-the-slices-and-upfs" class="md-nav__link">
+    Configuring the slices and UPFs
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docker-network-settings" class="md-nav__link">
+    Docker network settings
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#launching-the-deployment" class="md-nav__link">
+    Launching the deployment
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reproducibility-notes" class="md-nav__link">
+    Reproducibility notes
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-checking-the-deployment" class="md-nav__link">
+    5. Checking the Deployment
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Checking the Deployment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configuration-and-startup" class="md-nav__link">
+    Configuration and startup
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pfcp-associations-with-all-three-upfs" class="md-nav__link">
+    PFCP associations with all three UPFs
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-discussion" class="md-nav__link">
+    6. Discussion
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Discussion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scope-of-this-experiment" class="md-nav__link">
+    Scope of this experiment
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    Conclusion
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    References
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#about-me" class="md-nav__link">
+    About me
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+    <a href="https://github.com/free5gc/free5gc.github.io/blob/main/docs/blog/20261103/20261103.md" title="Edit this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-2m10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1 2.1 2.1Z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/free5gc/free5gc.github.io/raw/main/docs/blog/20261103/20261103.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.15 8.15 0 0 1-1.23-2Z"/></svg>
+    </a>
+  
+
+
+<h1 id="understanding-5g-network-slicing-a-three-upf-configuration-lab-with-free5gc">Understanding 5G Network Slicing: A Three-UPF Configuration Lab with free5GC</h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Author: <a href="https://github.com/mrweixd">Louis Wei</a><br />
+Date: 2026/11/03</p>
+</div>
+<hr />
+<h2 id="introduction">Introduction</h2>
+<p>A 5G network may serve people watching high-resolution video, machines exchanging time-sensitive control messages, and sensors reporting a few bytes of data every few minutes. These applications share the same infrastructure, but their requirements are quite different. A high data rate matters to video streaming; predictable delay matters to industrial control; and a sensor network needs to support large numbers of devices efficiently.</p>
+<p><strong>Network slicing</strong> gives a 5G operator a way to organize network resources around those different services. Instead of deploying an entirely separate physical network for each application, the operator can define logical networks, or <em>network slices</em>, that share some functions while using other resources independently. The 5G Core identifies these slices through Single Network Slice Selection Assistance Information (S-NSSAI) [1].</p>
+<p>How does that idea translate into a free5GC deployment? In this article, we start with the three commonly discussed 5G service categories, follow the roles of NSSF, AMF, SMF, and UPF, and then build a small lab with <strong>one SMF and three UPFs</strong>. Each UPF is configured to support a different S-NSSAI. We use SMF logs to verify that the three UPFs establish PFCP node associations with the same SMF.</p>
+<h2 id="1-why-do-we-need-different-slice-types">1. Why Do We Need Different Slice Types?</h2>
+<p>The three familiar 5G service categories are <strong>eMBB</strong>, <strong>URLLC</strong>, and <strong>mMTC</strong>. They are useful starting points for discussing network slicing, although they do not imply that every operator must deploy exactly three slices.</p>
+<h3 id="enhanced-mobile-broadband-embb">Enhanced Mobile Broadband (eMBB)</h3>
+<p>eMBB focuses on applications that need high throughput or substantial network capacity, such as high-resolution video, cloud gaming, and large file downloads. A deployment designed for these workloads may prioritize transport capacity and suitable radio resources. In 3GPP's standardized Slice/Service Type (SST) table, eMBB uses <strong>SST 1</strong> [1, §5.15.2.2].</p>
+<h3 id="ultra-reliable-low-latency-communications-urllc">Ultra-Reliable Low-Latency Communications (URLLC)</h3>
+<p>URLLC is intended for applications where delay and reliability are particularly important. Industrial automation and time-sensitive machine control are typical examples. Achieving those requirements takes more than choosing a slice identifier: radio scheduling, transport, core-network configuration, application placement, and QoS policy all contribute to the result. <strong>URLLC uses SST 2</strong>.</p>
+<h3 id="massive-machine-type-communications-mmtc-miot">Massive Machine-Type Communications (mMTC / MIoT)</h3>
+<p>Massive machine-type communications describes scenarios in which many devices send relatively small amounts of data, such as smart meters or environmental sensors. The main challenge is often the scale and efficiency of device connectivity rather than the throughput of any single device.</p>
+<p>The standardized name for <strong>SST 3</strong> is <strong>MIoT (Massive IoT)</strong> [1, §5.15.2.2]. Here, <em>mMTC</em> refers to the application category, while <em>MIoT</em> is the SST name used in the configuration.</p>
+<table>
+<thead>
+<tr>
+<th>Service category</th>
+<th>Main concern</th>
+<th style="text-align: right;">Standardized SST</th>
+<th>Example application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eMBB</td>
+<td>High throughput and capacity</td>
+<td style="text-align: right;"><code>1</code></td>
+<td>Video streaming</td>
+</tr>
+<tr>
+<td>URLLC</td>
+<td>Low delay and high reliability</td>
+<td style="text-align: right;"><code>2</code></td>
+<td>Industrial control</td>
+</tr>
+<tr>
+<td>mMTC / MIoT</td>
+<td>Large numbers of connected devices</td>
+<td style="text-align: right;"><code>3</code></td>
+<td>Smart metering</td>
+</tr>
+</tbody>
+</table>
+<p>These values describe a service type. They do not, by themselves, configure bandwidth, latency, or the number of devices a network can support.</p>
+<p><img alt="5G network slicing: eMBB, URLLC, and Massive IoT sharing infrastructure" src="../images/slice-concept.png" /></p>
+<p><em>Figure 1. Different service needs can share the same infrastructure. The labels describe service goals, not measured performance or guarantees provided by the slice identifiers.</em></p>
+<h2 id="2-how-the-5g-core-identifies-a-slice">2. How the 5G Core Identifies a Slice</h2>
+<p>The basic identifier is <strong>S-NSSAI</strong>, which consists of two fields:</p>
+<ul>
+<li><strong>SST (Slice/Service Type):</strong> identifies the general service type, such as eMBB or URLLC.</li>
+<li><strong>SD (Slice Differentiator):</strong> an optional three-byte value that distinguishes slices within a service type.</li>
+</ul>
+<p>A list of S-NSSAIs is called <strong>NSSAI</strong>. For example, a UE can include <em>Requested NSSAI</em> during registration. The network then determines which S-NSSAIs can be used as <em>Allowed NSSAI</em>, taking the UE's subscription and the serving network's capabilities into account [1, §5.15].</p>
+<p>Another term that appears alongside S-NSSAI is the <strong>Data Network Name (DNN)</strong>. The S-NSSAI identifies the slice, while the DNN identifies the data network to which a PDU session requests connectivity. During session establishment, both values help the network select the appropriate session-management and user-plane resources [2].</p>
+<p>Our lab uses one DNN, <code>internet</code>, and three distinct S-NSSAIs:</p>
+<table>
+<thead>
+<tr>
+<th>Configured slice</th>
+<th style="text-align: right;">SST</th>
+<th>SD</th>
+<th>DNN</th>
+<th>UE address pool</th>
+<th>UPF node</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eMBB</td>
+<td style="text-align: right;"><code>1</code></td>
+<td><code>010203</code></td>
+<td><code>internet</code></td>
+<td><code>10.60.0.0/16</code></td>
+<td><code>UPF_EMBB</code></td>
+</tr>
+<tr>
+<td>URLLC</td>
+<td style="text-align: right;"><code>2</code></td>
+<td><code>000001</code></td>
+<td><code>internet</code></td>
+<td><code>10.61.0.0/16</code></td>
+<td><code>UPF_URLLC</code></td>
+</tr>
+<tr>
+<td>MIoT</td>
+<td style="text-align: right;"><code>3</code></td>
+<td><code>000001</code></td>
+<td><code>internet</code></td>
+<td><code>10.62.0.0/16</code></td>
+<td><code>UPF_MIOT</code></td>
+</tr>
+</tbody>
+</table>
+<p>Notice that URLLC and MIoT share the same SD value. This is valid because their SST values differ: the complete SST/SD pair identifies the S-NSSAI. The SD values and IP pools above are example settings for this lab.</p>
+<h2 id="3-from-slice-selection-to-packet-forwarding">3. From Slice Selection to Packet Forwarding</h2>
+<p>Network slicing involves several 5G Core functions, but each function has a different responsibility. It helps to follow the path from identifying a slice to controlling its user plane.</p>
+<h3 id="amf-and-nssf-which-slices-can-the-ue-use">AMF and NSSF: Which slices can the UE use?</h3>
+<p>The <strong>Access and Mobility Management Function (AMF)</strong> handles UE registration and mobility-related signaling. During registration, it processes the UE's slice information and works with the network's subscription and availability information to determine the Allowed NSSAI.</p>
+<p>The <strong>Network Slice Selection Function (NSSF)</strong> provides slice-selection assistance. Through services such as <code>Nnssf_NSSelection</code> and <code>Nnssf_NSSAIAvailability</code>, it supports selection information and slice availability management [3]. The AMF may query NSSF when the procedure requires it; NSSF is not necessarily contacted for every registration. The free5GC blog <a href="https://free5gc.org/blog/20260128/20260128/"><em>Network Function NSSF Introduction</em></a> explains these services in more detail.</p>
+<p>The important distinction is that <strong>NSSF assists slice selection; it does not install packet-forwarding rules in a UPF</strong>.</p>
+<h3 id="amf-and-smf-who-manages-the-pdu-session">AMF and SMF: Who manages the PDU session?</h3>
+<p>When a UE requests a PDU session, the AMF helps select an appropriate <strong>Session Management Function (SMF)</strong> for the requested S-NSSAI and DNN, and carries the related session-management signaling. The <strong>Network Repository Function (NRF)</strong> supports registration and discovery of network functions [2].</p>
+<p>An SMF manages PDU session state and controls the UPFs used by those sessions. There is no requirement for an SMF to serve only one slice. For example, an operator can use:</p>
+<ul>
+<li><strong>One SMF for several S-NSSAIs:</strong> a shared control-plane instance manages sessions across different slices.</li>
+<li><strong>Different SMFs for different S-NSSAIs:</strong> session-management functions are separated for operational or deployment reasons.</li>
+</ul>
+<p>Neither arrangement determines how many UPFs must be deployed. Our example uses the first option: one SMF with three configured S-NSSAIs and three separate UPFs.</p>
+<h3 id="smf-and-upf-how-is-the-user-plane-controlled">SMF and UPF: How is the user plane controlled?</h3>
+<p>The <strong>User Plane Function (UPF)</strong> processes and forwards user traffic. The SMF communicates with a UPF over the <strong>N4 interface</strong> using the <strong>Packet Forwarding Control Protocol (PFCP)</strong> [4]. In a typical data path, N3 carries GTP-U packets between the RAN and the UPF, while N6 connects the UPF to a data network.</p>
+<p>Two PFCP procedures are worth separating. <em>PFCP Association Setup</em> establishes a node-level relationship between an SMF and a UPF. <em>PFCP Session Establishment</em> installs session-specific forwarding state, including packet-detection and forwarding rules. This article verifies the former, which is a useful first step when checking a new UPF topology.</p>
+<p><img alt="Simplified slice and UPF selection flow" src="../images/slice-selection-flow.png" /></p>
+<p><em>Figure 2. Conceptual steps across registration and PDU session establishment. NSSF provides assistance when needed; SMF selects and configures the UPF. This flow was not exercised by the core-only lab.</em></p>
+<h2 id="4-building-the-free5gc-lab">4. Building the free5GC Lab</h2>
+<h3 id="starting-from-the-ci-test-examples">Starting from the CI-test examples</h3>
+<p>The public <a href="https://github.com/free5gc/ci-test"><code>free5gc/ci-test</code></a> repository contains several useful topologies. Its <a href="https://github.com/free5gc/ci-test/blob/main/composes/docker-compose-ci-e2e-ulcl.yaml">ULCL example</a> uses intermediate and PDU Session Anchor UPFs to support more advanced traffic steering. That is valuable for studying ULCL, but it is more complex than we need for a first look at slice deployment.</p>
+<p>We instead adapt the <a href="https://github.com/free5gc/ci-test/blob/main/composes/docker-compose-ci-e2e-basic.yaml">basic Compose example</a>. The control-plane NFs remain available, while the user plane is simplified to <strong>three independent UPF instances, each configured with one S-NSSAI</strong>. No intermediate UPF or N9 hop is needed for this topology.</p>
+<p><img alt="One shared SMF and three slice-specific UPFs" src="../images/free5gc-deployment.png" /></p>
+<p><em>Figure 3. Simplified lab deployment with one SMF and three UPFs. The experiment verified all three N4/PFCP node associations; dashed control-function links are architectural context. User-plane paths and other core functions are omitted.</em></p>
+<h3 id="configuring-the-slices-and-upfs">Configuring the slices and UPFs</h3>
+<p>The generator writes separate demo configurations without changing the original CI-test YAML files:</p>
+<table>
+<thead>
+<tr>
+<th>Generated file</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config/slicing-demo/amfCfg.yaml</code></td>
+<td>List the three supported S-NSSAIs in the AMF configuration</td>
+</tr>
+<tr>
+<td><code>config/slicing-demo/nssfCfg.yaml</code></td>
+<td>Configure matching slice information for NSSF</td>
+</tr>
+<tr>
+<td><code>config/slicing-demo/smfCfg.yaml</code></td>
+<td>Configure one SMF, three S-NSSAIs, and the UPF topology</td>
+</tr>
+<tr>
+<td><code>config/slicing-demo/upf-embb.yaml</code></td>
+<td>Configure the eMBB UPF</td>
+</tr>
+<tr>
+<td><code>config/slicing-demo/upf-urllc.yaml</code></td>
+<td>Configure the URLLC UPF</td>
+</tr>
+<tr>
+<td><code>config/slicing-demo/upf-miot.yaml</code></td>
+<td>Configure the MIoT UPF</td>
+</tr>
+<tr>
+<td><code>composes/docker-compose-slicing-demo.yaml</code></td>
+<td>Run the core NFs and three UPFs</td>
+</tr>
+</tbody>
+</table>
+<p>In <code>smfCfg.yaml</code>, the SMF is configured to support all three S-NSSAIs. The following excerpt shows the relevant fields; the original DNN entries also contain DNS settings:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Under configuration.snssaiInfos</span>
+<span class="nt">snssaiInfos</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">sNssai</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">sst</span><span class="p">:</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="nt"> sd</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;010203&#39;</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">dnnInfos</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">dnn</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">internet</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">sNssai</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">sst</span><span class="p">:</span><span class="w"> </span><span class="nv">2</span><span class="p p-Indicator">,</span><span class="nt"> sd</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;000001&#39;</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">dnnInfos</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">dnn</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">internet</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">sNssai</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">sst</span><span class="p">:</span><span class="w"> </span><span class="nv">3</span><span class="p p-Indicator">,</span><span class="nt"> sd</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;000001&#39;</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">dnnInfos</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">dnn</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">internet</span>
+</code></pre></div>
+<p><img alt="S-NSSAI to SMF UPF entry, UPF instance, and UE IP pool mapping" src="../images/slice-config-mapping.png" /></p>
+<p><em>Figure 4. Configuration mapping for the three lab slices. Each S-NSSAI maps to an SMF UPF entry, a UPF instance, and a UE address pool; all three use the DNN <code>internet</code>. Arrows indicate configuration relationships, not packet flow or measured QoS.</em></p>
+<p>The SMF also needs a mapping between UPFs and their supported S-NSSAIs. That mapping is stored under <code>configuration.userplaneInformation.upNodes</code>. For the eMBB UPF, it looks like this:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Excerpt from configuration.userplaneInformation.upNodes</span>
+<span class="nt">UPF_EMBB</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">UPF</span>
+<span class="w">  </span><span class="nt">nodeID</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">upf-embb.free5gc.org</span>
+<span class="w">  </span><span class="nt">addr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">upf-embb.free5gc.org</span>
+<span class="w">  </span><span class="nt">sNssaiUpfInfos</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">sNssai</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">sst</span><span class="p">:</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="nt"> sd</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;010203&#39;</span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="nt">dnnUpfInfoList</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">dnn</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">internet</span>
+<span class="w">          </span><span class="nt">pools</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">cidr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.60.0.0/16</span>
+<span class="w">  </span><span class="nt">interfaces</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">interfaceType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">N3</span>
+<span class="w">      </span><span class="nt">endpoints</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">upf-embb.free5gc.org</span>
+<span class="w">      </span><span class="nt">networkInstances</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">internet</span>
+</code></pre></div>
+<p>The URLLC and MIoT UPFs use the same structure with different identifiers, FQDNs, and IP pools. The SMF's topology also contains a <code>gNB1</code> access-node entry, which defines the potential user-plane graph. It does not require a running gNB to establish PFCP associations.</p>
+<h3 id="docker-network-settings">Docker network settings</h3>
+<p>This experiment was carried out in an Ubuntu VirtualBox environment that already had another free5GC deployment. To avoid overlapping Docker subnets, duplicate Linux bridge names, and container-name conflicts, we used the following settings:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Lab value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docker private subnet</td>
+<td><code>10.230.200.0/24</code></td>
+</tr>
+<tr>
+<td>Bridge interface</td>
+<td><code>br-f5gc-slice</code></td>
+</tr>
+<tr>
+<td>Container-name prefix</td>
+<td><code>slice-</code></td>
+</tr>
+<tr>
+<td>SMF N4 address</td>
+<td><code>10.230.200.9:8805</code></td>
+</tr>
+<tr>
+<td>eMBB UPF</td>
+<td><code>10.230.200.81</code></td>
+</tr>
+<tr>
+<td>URLLC UPF</td>
+<td><code>10.230.200.82</code></td>
+</tr>
+<tr>
+<td>MIoT UPF</td>
+<td><code>10.230.200.83</code></td>
+</tr>
+</tbody>
+</table>
+<p>During startup, we encountered an SMF configuration requirement. The SMF image used in this lab expects a <code>uerouting.yaml</code> file, even though this topology does not configure ULCL. We therefore mounted the minimal routing configuration already included in CI-test:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Under services.free5gc-smf.volumes</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../config/ueRoutingCfg.yaml:/free5gc/config/uerouting.yaml:ro</span>
+</code></pre></div>
+<p>This provides the expected configuration file without adding an ULCL forwarding topology.</p>
+<h3 id="launching-the-deployment">Launching the deployment</h3>
+<p>The companion <a href="../resources/generate_lab.py"><code>generate_lab.py</code></a> and <a href="../resources/validate_lab.py"><code>validate_lab.py</code></a> scripts generate and statically inspect this topology. They are supplied with this article, not with upstream CI-test. Download them to a <code>scripts/</code> directory next to a compatible checkout of <a href="https://github.com/free5gc/ci-test"><code>free5gc/ci-test</code></a>:</p>
+<div class="highlight"><pre><span></span><code>slicing-lab/
+├── scripts/
+│   ├── generate_lab.py
+│   └── validate_lab.py
+└── ci-test/
+    ├── config/
+    └── composes/
+</code></pre></div>
+<p>For a new lab, record the upstream revision before generating files:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/free5gc/ci-test.git
+<span class="nb">cd</span><span class="w"> </span>ci-test
+git<span class="w"> </span>rev-parse<span class="w"> </span>HEAD
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>PyYAML
+python3<span class="w"> </span>../scripts/generate_lab.py<span class="w"> </span>--ci-test<span class="w"> </span>.
+python3<span class="w"> </span>../scripts/validate_lab.py<span class="w"> </span>--ci-test<span class="w"> </span>.
+</code></pre></div>
+<p>Check which Docker networks already exist before selecting the private subnet and bridge name:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>ls<span class="w"> </span>-q<span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>-r<span class="w"> </span>docker<span class="w"> </span>network<span class="w"> </span>inspect<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--format<span class="w"> </span><span class="s1">&#39;{{.Name}}: {{range .IPAM.Config}}{{.Subnet}} {{end}}&#39;</span>
+</code></pre></div>
+<p>The example uses <code>10.230.200.0/24</code> and <code>br-f5gc-slice</code>. If either conflicts with your host environment, generate the configuration using a free <code>/24</code> network and a distinct Linux bridge name, for example by passing <code>--subnet</code> and <code>--bridge-name</code> to the generator. The generator does not inspect host routes or reserve these resources automatically.</p>
+<p>Once the configuration passes validation, launch the deployment:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>composes/docker-compose-slicing-demo.yaml<span class="w"> </span>config<span class="w"> </span>--quiet
+docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>composes/docker-compose-slicing-demo.yaml<span class="w"> </span>up<span class="w"> </span>-d
+docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>composes/docker-compose-slicing-demo.yaml<span class="w"> </span>ps<span class="w"> </span>-a
+</code></pre></div>
+<p>The generator does not edit upstream CI-test YAML files and refuses to overwrite previously generated demo files unless <code>--force</code> is explicitly requested. Avoid using <code>--force</code> on an existing working lab; preserve the final hand-edited configuration instead.</p>
+<h3 id="reproducibility-notes">Reproducibility notes</h3>
+<p>The base CI-test Compose file uses image tags such as <code>free5gc/smf:latest</code> and <code>free5gc/upf:latest</code>. Because these tags can change, record the actual image identifiers along with the CI-test revision and Docker versions:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>rev-parse<span class="w"> </span>HEAD
+docker<span class="w"> </span>--version
+docker<span class="w"> </span>compose<span class="w"> </span>version
+docker<span class="w"> </span>image<span class="w"> </span>inspect<span class="w"> </span>free5gc/smf:latest<span class="w"> </span>free5gc/upf:latest<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--format<span class="w"> </span><span class="s1">&#39;{{.RepoTags}} {{.Id}} {{json .RepoDigests}}&#39;</span>
+</code></pre></div>
+<p>The deployment was run on an Ubuntu VirtualBox VM on November 3, 2026. The following identifiers were recorded from the same local CI-test checkout and the running SMF/UPF containers:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Recorded version or identifier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operating system</td>
+<td>Ubuntu 22.04 LTS (VirtualBox VM)</td>
+</tr>
+<tr>
+<td>Docker Engine</td>
+<td>29.8.0 (build <code>88096ef</code>)</td>
+</tr>
+<tr>
+<td>Docker Compose</td>
+<td>v5.5.1</td>
+</tr>
+<tr>
+<td>CI-test commit</td>
+<td><code>60f0c121f560e6ceebb10d29f1e265e7df8f8074</code></td>
+</tr>
+<tr>
+<td>SMF image (<code>free5gc/smf:latest</code>)</td>
+<td><code>sha256:5a38dceba22149ad5ae53515204561cbda9f610d79f203cc1c3ace769b8a2d31</code></td>
+</tr>
+<tr>
+<td>UPF image (<code>free5gc/upf:latest</code>)</td>
+<td><code>sha256:7fb69d4e3b03eeb428f27de4b4323a5bbdc14422774c5c6126efd72bdb8ad0a7</code></td>
+</tr>
+</tbody>
+</table>
+<p>All three UPF containers (<code>slice-upf-embb</code>, <code>slice-upf-urllc</code>, and <code>slice-upf-miot</code>) reported the same UPF image ID. In the author's <code>docker image inspect</code> output, the repository digest strings were <code>free5gc/smf@sha256:5a38dceba22149ad5ae53515204561cbda9f610d79f203cc1c3ace769b8a2d31</code> and <code>free5gc/upf@sha256:7fb69d4e3b03eeb428f27de4b4323a5bbdc14422774c5c6126efd72bdb8ad0a7</code>, respectively. These values are reported as observed; compatibility with newer upstream revisions or updated images has not been established.</p>
+<p>The experiment used the generated configuration together with the environment-specific changes described above (private subnet, bridge name, unique container names, and the <code>uerouting.yaml</code> mount). For an exact reproduction, preserve the final generated Compose and YAML files rather than relying on mutable <code>latest</code> tags alone.</p>
+<h2 id="5-checking-the-deployment">5. Checking the Deployment</h2>
+<h3 id="configuration-and-startup">Configuration and startup</h3>
+<p>During the original deployment, the validator compared the S-NSSAI entries across AMF, NSSF, and SMF, and checked UPF addresses, aliases, and pools. The captured output was:</p>
+<div class="highlight"><pre><span></span><code>PASS: 3 SSTs match across AMF/NSSF/SMF; 1 SMF; 3 unique N3 UPFs; pools and aliases consistent.
+</code></pre></div>
+<p>Once the missing SMF routing-file mount was added, the core services started successfully. The SMF logs showed three configured UPF endpoints and an active N4/PFCP listener:</p>
+<div class="highlight"><pre><span></span><code>[INFO][SMF][CTX] Endpoints: [upf-embb.free5gc.org]
+[INFO][SMF][CTX] Endpoints: [upf-urllc.free5gc.org]
+[INFO][SMF][CTX] Endpoints: [upf-miot.free5gc.org]
+[INFO][SMF][PFCP][addr:10.230.200.9:8805] PFCP server started
+</code></pre></div>
+<p>The SMF also logged its registration with NRF. The recorded NF profile included the S-NSSAIs <code>(1, 010203)</code>, <code>(2, 000001)</code>, and <code>(3, 000001)</code>.</p>
+<h3 id="pfcp-associations-with-all-three-upfs">PFCP associations with all three UPFs</h3>
+<p>The SMF logs collected on <strong>November 3, 2026, at about 14:43 UTC</strong> provide the main evidence for this deployment. After sending an Association Setup Request to each UPF, the SMF received an accepted response from every instance:</p>
+<div class="highlight"><pre><span></span><code>Sending PFCP Association Request to UPF[upf-embb.free5gc.org](10.230.200.81)
+Sending PFCP Association Request to UPF[upf-urllc.free5gc.org](10.230.200.82)
+Sending PFCP Association Request to UPF[upf-miot.free5gc.org](10.230.200.83)
+
+Received PFCP Association Setup Accepted Response from UPF[upf-embb.free5gc.org](10.230.200.81)
+Received PFCP Association Setup Accepted Response from UPF[upf-urllc.free5gc.org](10.230.200.82)
+Received PFCP Association Setup Accepted Response from UPF[upf-miot.free5gc.org](10.230.200.83)
+</code></pre></div>
+<p><em>Listing 1. Relevant SMF log messages. Timestamps and logger prefixes have been omitted for readability.</em></p>
+<table>
+<thead>
+<tr>
+<th>UPF</th>
+<th>Configured S-NSSAI</th>
+<th>N4 endpoint</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eMBB</td>
+<td>SST <code>1</code>, SD <code>010203</code></td>
+<td><code>10.230.200.81</code></td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td>URLLC</td>
+<td>SST <code>2</code>, SD <code>000001</code></td>
+<td><code>10.230.200.82</code></td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td>MIoT</td>
+<td>SST <code>3</code>, SD <code>000001</code></td>
+<td><code>10.230.200.83</code></td>
+<td>Accepted</td>
+</tr>
+</tbody>
+</table>
+<p>The SMF subsequently logged <code>setup association</code> for all three addresses. Together, these messages confirm that one SMF established PFCP node associations with all three configured UPFs.</p>
+<p>These messages were copied from the author's Docker terminal output. For another deployment, the relevant lines can be collected using:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>composes/docker-compose-slicing-demo.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>logs<span class="w"> </span>--no-color<span class="w"> </span>free5gc-smf<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">&#39;Sending PFCP Association|Received PFCP Association|setup association&#39;</span>
+</code></pre></div>
+<h2 id="6-discussion">6. Discussion</h2>
+<p>This lab illustrates an important distinction in 5G network slicing: <strong>the slice identifier, the control-plane deployment, and the user-plane deployment are separate design choices</strong>.</p>
+<p>The S-NSSAI identifies the requested or supported slice. The AMF and, where needed, NSSF handle information used for slice selection, taking subscription and serving-network context into account. The SMF can support several S-NSSAIs in one process and maintain PFCP associations with multiple UPFs. In our configuration, the three UPFs have separate addresses and UE IP pools, while the SMF is shared.</p>
+<p>This configuration illustrates how session management can be shared while UPF instances remain separate. A different deployment could dedicate an SMF to each slice or share an UPF between multiple S-NSSAIs. Neither choice changes the basic responsibilities of AMF, NSSF, SMF, and UPF.</p>
+<h3 id="scope-of-this-experiment">Scope of this experiment</h3>
+<p>This core-only lab verified consistent slice configuration, SMF registration with NRF, and three accepted PFCP node associations. UE registration, PDU session establishment, slice-specific forwarding, and QoS performance were outside its scope. These would require an attached RAN/UE and additional test procedures.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Network slicing is easier to understand once the slice identifier and the network functions are considered together. eMBB, URLLC, and mMTC/MIoT illustrate different service needs; S-NSSAI provides the corresponding identifier; and AMF, NSSF, SMF, and UPF carry out different parts of the network procedure.</p>
+<p>Using generated configurations based on free5GC CI-test, we deployed one SMF and three UPFs, each configured to support a different S-NSSAI. The SMF registered an NF profile listing three S-NSSAIs with NRF and received accepted PFCP Association Setup responses from all three UPFs. The result is a compact starting point for exploring how 5G Core slices can share control-plane resources while using separate user-plane instances.</p>
+<h2 id="references">References</h2>
+<ol>
+<li>3GPP TS 23.501, <em>System Architecture for the 5G System (5GS)</em>, V18.6.0 (Release 18), §§5.15.2–5.15.5; SST definitions in Table 5.15.2.2-1. <a href="https://www.etsi.org/deliver/etsi_ts/123500_123599/123501/18.06.00_60/ts_123501v180600p.pdf">ETSI TS 123 501 V18.6.0</a>.</li>
+<li>3GPP TS 23.502, <em>Procedures for the 5G System (5GS)</em>, V18.6.0 (Release 18), §4.2.2 (Registration) and §4.3.2 (PDU Session Establishment). <a href="https://www.etsi.org/deliver/etsi_ts/123500_123599/123502/18.06.00_60/ts_123502v180600p.pdf">ETSI TS 123 502 V18.6.0</a>.</li>
+<li>3GPP TS 29.531, <em>Network Slice Selection Services</em>, V18.7.0 (Release 18), including <code>Nnssf_NSSelection</code> and <code>Nnssf_NSSAIAvailability</code>. <a href="https://www.etsi.org/deliver/etsi_ts/129500_129599/129531/18.07.00_60/ts_129531v180700p.pdf">ETSI TS 129 531 V18.7.0</a>.</li>
+<li>3GPP TS 29.244, <em>Interface between the Control Plane and the User Plane Nodes</em>, V18.7.0 (Release 18), §5.8 and §6.2.6 (PFCP Association), §6.3.2 (PFCP Session Establishment). <a href="https://www.etsi.org/deliver/etsi_ts/129200_129299/129244/18.07.00_60/ts_129244v180700p.pdf">ETSI TS 129 244 V18.7.0</a>.</li>
+<li>free5GC, <a href="https://github.com/free5gc/ci-test"><code>ci-test</code> repository</a>, <a href="https://github.com/free5gc/ci-test/blob/main/composes/docker-compose-ci-e2e-basic.yaml">basic Compose topology</a>, and <a href="https://github.com/free5gc/ci-test/blob/main/composes/docker-compose-ci-e2e-ulcl.yaml">ULCL Compose topology</a>.</li>
+<li>free5GC Blog, <a href="https://free5gc.org/blog/20260128/20260128/"><em>Network Function NSSF Introduction</em></a>, January 28, 2026.</li>
+<li>free5GC Blog, <a href="https://free5gc.org/blog/20260204/20260204/"><em>PFCP Session Lifecycle in free5GC: Establish, Modify, and Release Explained</em></a>, February 4, 2026.</li>
+<li>free5GC Blog, <a href="https://free5gc.org/blog/20250625/20250625/"><em>A Practical Guide to Network Slicing and Traffic Steering with free5GC and OAI-MEC</em></a>, July 3, 2025.</li>
+</ol>
+<h2 id="about-me">About me</h2>
+<p>Hi! I'm Louis Wei. I'm glad to be part of the free5GC community and have the opportunity to contribute to the project. I'm interested in 5G networking and enjoy learning through hands-on experiments. I hope this post helps readers better understand network slicing and encourages them to explore free5GC.</p>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © free5GC a Series of LF Projects, LLC.
+For web site terms of use, trademark policy and other project policies please see https://lfprojects.org.
+
+    </div>
+  
+  
+</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://hub.docker.com/u/free5gc" target="_blank" rel="noopener" title="hub.docker.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M349.9 236.3h-66.1v-59.4h66.1v59.4zm0-204.3h-66.1v60.7h66.1V32zm78.2 144.8H362v59.4h66.1v-59.4zm-156.3-72.1h-66.1v60.1h66.1v-60.1zm78.1 0h-66.1v60.1h66.1v-60.1zm276.8 100c-14.4-9.7-47.6-13.2-73.1-8.4-3.3-24-16.7-44.9-41.1-63.7l-14-9.3-9.3 14c-18.4 27.8-23.4 73.6-3.7 103.8-8.7 4.7-25.8 11.1-48.4 10.7H2.4c-8.7 50.8 5.8 116.8 44 162.1 37.1 43.9 92.7 66.2 165.4 66.2 157.4 0 273.9-72.5 328.4-204.2 21.4.4 67.6.1 91.3-45.2 1.5-2.5 6.6-13.2 8.5-17.1l-13.3-8.9zm-511.1-27.9h-66v59.4h66.1v-59.4zm78.1 0h-66.1v59.4h66.1v-59.4zm78.1 0h-66.1v59.4h66.1v-59.4zm-78.1-72.1h-66.1v60.1h66.1v-60.1z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.linkedin.com/company/free5gc/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.facebook.com/profile.php?id=100086840296930" target="_blank" rel="noopener" title="www.facebook.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["announce.dismiss", "content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.tooltips", "navigation.expand", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a264c092.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.6eac0284.min.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      
+    
+  </body>
+</html>
