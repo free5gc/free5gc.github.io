@@ -1,6 +1,6 @@
 # Program
 
-Download the program in [PDF format](../agenda_final.pdf).
+Download the program in [PDF format](../agenda_v2_final.pdf).
 
 <table class="agenda-table">
   <tr>
@@ -106,7 +106,7 @@ Download the program in [PDF format](../agenda_final.pdf).
     <td>Registration</td>
   </tr>
   <tr>
-    <td class="agenda-time">09:00 - 10:00</td>
+    <td class="agenda-time">09:00 - 09:45</td>
     <td style="background-color: #FFF2CC;"><strong>Session 3: 5G Core Performance and Acceleration</strong><br>Session Chair: Prof. Fuchun Joseph Lin</td>
   </tr>
   <tr>
@@ -122,16 +122,16 @@ Download the program in [PDF format](../agenda_final.pdf).
     <td><strong>Understanding and Mitigating Control-Plane Bottlenecks in free5GC</strong><br>Chia-Hui Chen, Chien Chen, Jyh-Cheng Chen<br><em>National Yang Ming Chiao Tung University</em></td>
   </tr>
   <tr>
-    <td class="agenda-time">09:45 - 10:00</td>
-    <td><strong>Federated Predictor-Guided CPU Allocation with Online QoS Risk Control for Multi-Service 5G Edge Networks</strong><br>Liu Hsiang Kuan, Chien Chen, Jyh-Cheng Chen<br><em>National Yang Ming Chiao Tung University</em></td>
-  </tr>
-  <tr>
-    <td class="agenda-time">10:00 - 10:10</td>
+    <td class="agenda-time">09:45 - 09:55</td>
     <td>Break</td>
   </tr>
   <tr>
-    <td class="agenda-time">10:10 - 10:55</td>
-    <td style="background-color: #FFF2CC;"><strong>Session 4: Non-3GPP Access, UAV Security, and NTN Emulation</strong><br>Session Chair: Prof. Fuchun Joseph Lin</td>
+    <td class="agenda-time">09:55 - 10:40</td>
+    <td style="background-color: #FFF2CC;"><strong>Session 4: Non-3GPP Access, UAV Security, and Edge Resource Allocation</strong><br>Session Chair: Prof. Fuchun Joseph Lin</td>
+  </tr>
+  <tr>
+    <td class="agenda-time">09:55 - 10:10</td>
+    <td><strong>Federated Predictor-Guided CPU Allocation with Online QoS Risk Control for Multi-Service 5G Edge Networks</strong><br>Liu Hsiang Kuan, Chien Chen, Jyh-Cheng Chen<br><em>National Yang Ming Chiao Tung University</em></td>
   </tr>
   <tr>
     <td class="agenda-time">10:10 - 10:25</td>
@@ -142,15 +142,11 @@ Download the program in [PDF format](../agenda_final.pdf).
     <td><strong>Securing UAV Connectivity in free5GC: UUAA Implementation and a Decentralized Multi-UAV Authentication Framework</strong><br>Yin-Fei Jiang, Chi-Yu Li<br><em>National Yang Ming Chiao Tung University</em></td>
   </tr>
   <tr>
-    <td class="agenda-time">10:40 - 10:55</td>
-    <td><strong>free5GC-NTN: A System-Level Emulation Platform for Realistic NTN Evaluation</strong><br>Yung-Hsuan Tsao, Pei-Chi Cheng, Chien Chen, Jyh-Cheng Chen<br><em>National Yang Ming Chiao Tung University</em></td>
-  </tr>
-  <tr>
-    <td class="agenda-time">10:55 - 11:10</td>
+    <td class="agenda-time">10:40 - 11:00</td>
     <td>Coffee Break</td>
   </tr>
   <tr>
-    <td rowspan="2" class="agenda-time">11:10 - 12:20</td>
+    <td rowspan="2" class="agenda-time">11:00 - 12:20</td>
     <td style="background-color: #DEEAF6;"><strong>Tutorial</strong></td>
   </tr>
   <tr>
@@ -161,8 +157,8 @@ Download the program in [PDF format](../agenda_final.pdf).
     <td>Conference Lunch</td>
   </tr>
   <tr>
-    <td class="agenda-time">13:30 - 14:30</td>
-    <td style="background-color: #FFF2CC;"><strong>Session 5: LEO Satellite Networks</strong><br>Session Chair: Prof. Chee Wei Tan</td>
+    <td class="agenda-time">13:30 - 14:15</td>
+    <td style="background-color: #FFF2CC;"><strong>Session 5: LEO Satellite and Non-Terrestrial Networks</strong><br>Session Chair: Prof. Chee Wei Tan</td>
   </tr>
   <tr>
     <td class="agenda-time">13:30 - 13:45</td>
@@ -174,38 +170,34 @@ Download the program in [PDF format](../agenda_final.pdf).
   </tr>
   <tr>
     <td class="agenda-time">14:00 - 14:15</td>
-    <td><strong>A Hybrid Congestion-Aware Routing Framework with Traffic-Light Heuristics for LEO Satellite Networks</strong><br>Pin-Fan Lin, Chien Chen, Jyh-Cheng Chen<br><em>National Yang Ming Chiao Tung University</em></td>
+    <td><strong>free5GC-NTN: A System-Level Emulation Platform for Realistic NTN Evaluation</strong><br>Yung-Hsuan Tsao, Pei-Chi Cheng, Chien Chen, Jyh-Cheng Chen<br><em>National Yang Ming Chiao Tung University</em></td>
   </tr>
   <tr>
-    <td class="agenda-time">14:15 - 14:30</td>
-    <td><strong>GRHR: A Grid-Based Restricted-Topology Hierarchical Routing for Mega-Constellation Networks</strong><br>Kun-Lin Lee, Chien Chen, Jyh-Cheng Chen<br><em>National Yang Ming Chiao Tung University</em></td>
-  </tr>
-  <tr>
-    <td class="agenda-time">14:30 - 14:40</td>
+    <td class="agenda-time">14:15 - 14:35</td>
     <td>Break</td>
   </tr>
   <tr>
-    <td class="agenda-time">14:40 - 15:10</td>
+    <td class="agenda-time">14:35 - 15:10</td>
     <td style="background-color: #FFF2CC;"><strong>Session 6: Short Papers</strong><br>Session Chair: Prof. Chee Wei Tan</td>
   </tr>
   <tr>
-    <td class="agenda-time">14:40 - 14:46</td>
+    <td class="agenda-time">14:35 - 14:42</td>
     <td><strong>BuffGate: Demand-Aware, Order-Preserving Buffering in a DPU-Offloaded 5G UPF [Short]</strong><br>Plabon Dutta, Songqian Zhang, Shixiong Qi, K. K. Ramakrishnan<br><em>Oregon State University; University of California, Riverside; Southeast University</em></td>
   </tr>
   <tr>
-    <td class="agenda-time">14:46 - 14:52</td>
+    <td class="agenda-time">14:42 - 14:49</td>
     <td><strong>5G-AGW: Decoupling RAN Connectivity from Backend 5G Core Deployments [Short]</strong><br>Takumi Ishihara, Keisuke Uehara, Osamu Nakamura<br><em>Keio University</em></td>
   </tr>
   <tr>
-    <td class="agenda-time">14:52 - 14:58</td>
+    <td class="agenda-time">14:49 - 14:56</td>
     <td><strong>Implementing LMF and GMLC in free5GC for UAV-Assisted UL-TDOA Positioning with Privacy-Aware Access Control [Short]</strong><br>Yen-Chia Chen, Jui-Hsuan Chang, Chi-Yu Li<br><em>National Yang Ming Chiao Tung University</em></td>
   </tr>
   <tr>
-    <td class="agenda-time">14:58 - 15:04</td>
+    <td class="agenda-time">14:56 - 15:03</td>
     <td><strong>From Orbit to Core: A Measurement Study of LEO Backhaul for Disaster-Resilient NTN 5G Networks [Short]</strong><br>Yi-Bang Yang, Yang-Lang Chang, Hsin-Piao Lin<br><em>National Taipei University of Technology</em></td>
   </tr>
   <tr>
-    <td class="agenda-time">15:04 - 15:10</td>
+    <td class="agenda-time">15:03 - 15:10</td>
     <td><strong>Managing a Simulated UAV Base Station Fleet over O-RAN's O1 Interface [Short]</strong><br>Yu-Chen Hsu, Li-Hsing Yen<br><em>National Yang Ming Chiao Tung University</em></td>
   </tr>
   <tr>
