@@ -3,6 +3,7 @@
 # Blogs
 
 ## Official
+- [2026/12/30: Why Does 5G Use PFCP on the N4 Interface?](./20261230/20261230.md)
 - [2026/11/23: Testing N2 SCTP Multihoming with free5GC and free-ran-ue](./20261123/20261123.md)
 - [2026/11/18: Evaluating HTTP/2 Timeout Configuration in free5GC: Design, Implementation, and UE Registration Performance](./20261118/20261118.md)
 - [2026/11/16: Subscriber Data Management in free5GC](./20261116/20261116.md)
